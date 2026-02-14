@@ -7,7 +7,7 @@ import { Product } from '@/Typies/Product.type'
 
 export default async function Products() {
 
-  let data = await getAllproducts()
+  const data = await getAllproducts()
 
   return (
     <>

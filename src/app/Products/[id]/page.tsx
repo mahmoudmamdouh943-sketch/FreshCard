@@ -1,18 +1,26 @@
 import { getProductsDetails } from '@/api/productsDetailes.api';
 import AddBtn from '@/app/_Component/AddBtn/AddBtn';
+import SingleProducts from '@/app/_Component/SingleProducts/SingleProducts';
 import { Button } from '@/components/ui/button';
+import { getRelatedProducts } from '@/productCategoryAction/relatedProduct.action';
 import { Product } from '@/Typies/Product.type';
 import { get } from 'http';
 import React from 'react'
 
-export default async function ProductsDetails({ params }: { params: { id: string } }) {
-    let { id } = await params
+export default async function ProductsDetails({ params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params
     console.log(id);
 
 
-    let data = await getProductsDetails(id)
+    const data = await getProductsDetails(id)
 
     console.log(data)
+
+    if (!data) return <h1>no product details here</h1>
+
+    const res = await getRelatedProducts(data.category._id)
+
+
 
 
     return <>
@@ -59,6 +67,18 @@ export default async function ProductsDetails({ params }: { params: { id: string
             </div>
         </div>
 
+        <div className="container w-[80%] mx-auto mt-7 pt-15">
+
+            <div className='flex flex-wrap'>
+
+                {res.data?.map((prod: Product) => {
+
+                    return <SingleProducts product={prod} key={prod.id} />
+
+                })}
+
+            </div>
+        </div>
 
     </>
 }   

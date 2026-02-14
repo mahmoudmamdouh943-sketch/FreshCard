@@ -15,10 +15,10 @@ import { toast } from 'sonner';
 
 export default function Register() {
 
-  let router = useRouter()
+  const router = useRouter()
 
 
-  let form = useForm<registerSchematype>({
+  const form = useForm<registerSchematype>({
     defaultValues: {
       name: "",
       email: "",
@@ -30,7 +30,7 @@ export default function Register() {
   })
 
 
-  let { handleSubmit } = form
+  const { handleSubmit } = form
 
   function handleRegister(values : registerSchematype) {
     console.log(values);

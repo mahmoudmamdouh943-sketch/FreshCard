@@ -7,10 +7,10 @@ import { toast } from 'sonner';
 
 export default function AddBtn({ id }: { id: string }) {
 
-    let {numberOfitms, setNumberOfItems} = useContext(CartContext)
+    const {numberOfItems, setNumberOfItems} = useContext(CartContext)!
 
     async function addProductToCart(id: string) {
-        let res = await addToCart(id)
+        const res = await addToCart(id)
         console.log(res);
 
         try {
@@ -19,7 +19,7 @@ export default function AddBtn({ id }: { id: string }) {
                     duration: 2000,
                     position: "top-center"
                 })
-                setNumberOfItems(numberOfitms +1)
+                setNumberOfItems(numberOfItems +1)
             } else {
                 toast.error("you can't add product to cart now", {
                     duration: 2000,

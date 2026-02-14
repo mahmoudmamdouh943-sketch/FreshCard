@@ -10,7 +10,7 @@ Link
 
 export default function Navbar() {
 
-    let { numberOfitms, setNumberOfItems } = useContext(CartContext)
+    const { numberOfItems, setNumberOfItems } = useContext(CartContext)!
 
 
     const { data: session, status } = useSession()
@@ -50,10 +50,11 @@ export default function Navbar() {
                             <li><Link href="/">Home</Link></li>
                             <li><Link href="/Products">Products</Link></li>
                             {session && <li><Link className="relative" href="/Cart">Cart
-                                {numberOfitms > 0 && <span className="absolute top-[-10px] end-[-10px] flex justify-center items-center bg-white text-black rounded-lg size-5 ">{numberOfitms}</span>} </Link></li>}
+                                {numberOfItems > 0 && <span className="absolute top-[-10px] end-[-10px] flex justify-center items-center bg-white text-black rounded-lg size-5 ">{numberOfItems}</span>} </Link></li>}
                             <li><Link href="/Categoris">Categories</Link></li>
-                            <li><Link href="/Brand">Brand</Link></li>
+                            <li><Link href="/Brand">Brand</Link></li>                     
                             <li><Link href="/WishList">Wishlist</Link></li>
+                            <li><Link href="/allOrders">All Orders</Link></li>
                         </ul>
                     </div>
 

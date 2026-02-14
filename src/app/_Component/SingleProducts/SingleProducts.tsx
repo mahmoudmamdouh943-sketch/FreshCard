@@ -1,4 +1,3 @@
-import React from 'react'
 
 import {
     Card,
@@ -14,6 +13,7 @@ import Link from 'next/link'
 import { Product } from '@/Typies/Product.type'
 // import { HeartButton } from '../HeartButton/HeartButton'
 import AddBtn from '../AddBtn/AddBtn'
+import AddBtn2 from "../AddBtn/AddBtn2"
 
 
 
@@ -24,9 +24,9 @@ export default function SingleProducts({ product }: { product: Product }) {
             <Card className='relative p-2 border-0 transition-all duration-300 ease-out transform hover:scale-105 hover:shadow-[0_0_30px_rgba(0,255,180,0.3)]'>
 
                 {/* Heart Icon */}
-                {/* <div className="absolute top-3 right-3 z-20">
-                    <HeartButton productId={product.id} />
-                </div> */}
+                <div className="absolute top-3 right-3 z-20">
+                    <AddBtn2 id={product.id} />
+                </div>
 
                 <Link href={`/Products/${product.id}`}>
                     <CardHeader>

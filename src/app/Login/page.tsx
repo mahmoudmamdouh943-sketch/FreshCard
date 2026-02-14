@@ -17,10 +17,10 @@ import { signIn } from "next-auth/react"
 
 export default function Register() {
 
-  let router = useRouter()
+  const router = useRouter()
 
 
-  let form = useForm<loginSchematype>({
+  const form = useForm<loginSchematype>({
     defaultValues: {
       email: "",
       password: "",
@@ -30,11 +30,11 @@ export default function Register() {
   })
 
 
-  let { handleSubmit } = form
+  const { handleSubmit } = form
 
   async function handleLogin(values: loginSchematype) {
 
-    let res = await signIn("credentials", {
+    const res = await signIn("credentials", {
 
       email: values.email,
       password: values.password,
@@ -58,29 +58,6 @@ export default function Register() {
         })
     }
 
-
-
-
-    // console.log(values);
-
-    // axios.post("https://ecommerce.routemisr.com/api/v1/auth/signin", values).then((res) => {
-    //   // console.log
-
-    //   if (res.data.message == "success") {
-    //     toast.success("you logged successfully", {
-    //       duration: 3000,
-    //       position: "top-center"
-    //     })
-    //     router.push("/")
-    //   }
-
-    // }).catch((err) => {
-    //   toast.error(err.response.data.message,
-    //     {
-    //       duration: 3000,
-    //       position: "top-center"
-    //     })
-    // })
   }
 
 
